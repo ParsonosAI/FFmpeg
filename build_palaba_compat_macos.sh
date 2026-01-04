@@ -44,6 +44,7 @@ echo "Final universal binaries will be in: ${UNIVERSAL_DIR}"
 
 # Set a trap to restore all dynamic libraries on script exit (success or failure)
 trap 'echo "--- Restoring all dynamic libraries ---";
+# Restore Vorbis
 sudo mv /usr/local/opt/libvorbis/lib/libvorbis.0.dylib.hidden /usr/local/opt/libvorbis/lib/libvorbis.0.dylib 2>/dev/null || true;
 sudo mv /usr/local/opt/libvorbis/lib/libvorbisenc.2.dylib.hidden /usr/local/opt/libvorbis/lib/libvorbisenc.2.dylib 2>/dev/null || true;
 sudo mv /usr/local/lib/libvorbis.dylib.hidden /usr/local/lib/libvorbis.dylib 2>/dev/null || true;
@@ -52,6 +53,11 @@ sudo mv /opt/homebrew/lib/libvorbis.dylib.hidden /opt/homebrew/lib/libvorbis.dyl
 sudo mv /opt/homebrew/lib/libvorbisenc.dylib.hidden /opt/homebrew/lib/libvorbisenc.dylib 2>/dev/null || true;
 sudo mv /opt/homebrew/opt/libvorbis/lib/libvorbis.0.dylib.hidden /opt/homebrew/opt/libvorbis/lib/libvorbis.0.dylib 2>/dev/null || true;
 sudo mv /opt/homebrew/opt/libvorbis/lib/libvorbisenc.2.dylib.hidden /opt/homebrew/opt/libvorbis/lib/libvorbisenc.2.dylib 2>/dev/null || true;
+# Restore Ogg (Added)
+sudo mv /usr/local/opt/libogg/lib/libogg.0.dylib.hidden /usr/local/opt/libogg/lib/libogg.0.dylib 2>/dev/null || true;
+sudo mv /usr/local/lib/libogg.dylib.hidden /usr/local/lib/libogg.dylib 2>/dev/null || true;
+sudo mv /opt/homebrew/lib/libogg.dylib.hidden /opt/homebrew/lib/libogg.dylib 2>/dev/null || true;
+sudo mv /opt/homebrew/opt/libogg/lib/libogg.0.dylib.hidden /opt/homebrew/opt/libogg/lib/libogg.0.dylib 2>/dev/null || true;
 echo "Cleanup complete."' EXIT
 
 echo "--- Cleaning up previous build directories ---"
@@ -65,7 +71,9 @@ mkdir -p "${UNIVERSAL_DIR}"
 
 # Temporarily hide all potentially conflicting dynamic libraries to ensure static linking.
 # The trap at the top will ensure they are restored.
-echo "--- Hiding all dynamic vorbis libraries to ensure static linking ---"
+echo "--- Hiding all dynamic vorbis/ogg libraries to ensure static linking ---"
+
+# Hide Vorbis
 sudo mv /usr/local/opt/libvorbis/lib/libvorbis.0.dylib /usr/local/opt/libvorbis/lib/libvorbis.0.dylib.hidden 2>/dev/null || true
 sudo mv /usr/local/opt/libvorbis/lib/libvorbisenc.2.dylib /usr/local/opt/libvorbis/lib/libvorbisenc.2.dylib.hidden 2>/dev/null || true
 sudo mv /usr/local/lib/libvorbis.dylib /usr/local/lib/libvorbis.dylib.hidden 2>/dev/null || true
@@ -74,6 +82,12 @@ sudo mv /opt/homebrew/lib/libvorbis.dylib /opt/homebrew/lib/libvorbis.dylib.hidd
 sudo mv /opt/homebrew/lib/libvorbisenc.dylib /opt/homebrew/lib/libvorbisenc.dylib.hidden 2>/dev/null || true
 sudo mv /opt/homebrew/opt/libvorbis/lib/libvorbis.0.dylib /opt/homebrew/opt/libvorbis/lib/libvorbis.0.dylib.hidden 2>/dev/null || true
 sudo mv /opt/homebrew/opt/libvorbis/lib/libvorbisenc.2.dylib /opt/homebrew/opt/libvorbis/lib/libvorbisenc.2.dylib.hidden 2>/dev/null || true
+
+# Hide Ogg (Added)
+sudo mv /usr/local/opt/libogg/lib/libogg.0.dylib /usr/local/opt/libogg/lib/libogg.0.dylib.hidden 2>/dev/null || true
+sudo mv /usr/local/lib/libogg.dylib /usr/local/lib/libogg.dylib.hidden 2>/dev/null || true
+sudo mv /opt/homebrew/lib/libogg.dylib /opt/homebrew/lib/libogg.dylib.hidden 2>/dev/null || true
+sudo mv /opt/homebrew/opt/libogg/lib/libogg.0.dylib /opt/homebrew/opt/libogg/lib/libogg.0.dylib.hidden 2>/dev/null || true
 
 echo "-------------------------------------"
 echo "Starting build for x86_64..."
